@@ -130,7 +130,7 @@
 | 🐬 Database | **MySQL / SQL** | `████████████████░░░░` 75% |
 | 🟡 Language | **JavaScript** | `███████████████░░░░░` 70% |
 | 🏗️ Architecture | **System Design** | `████████████░░░░░░░░` 60% |
-| ☁️ Infra | **Cloud / DevOps** | `██████████░░░░░░░░░░` 50% |
+| ☁️ Infra | **Cloud / DevOps** | `████████████░░░░░░░░` 60% |
 
 </div>
 
