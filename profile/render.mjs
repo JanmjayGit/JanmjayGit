@@ -77,9 +77,23 @@ const lineIcons = {
   Email: 'M2 5h20v14H2zM2 5l10 8 10-8',
   LinkedIn: 'M3 3h18v18H3zM7 10v7M7 7v.5M11 17v-7M11 13c0-4 6-4 6 0v4',
 };
-function logo(name, x, y, size, color) {
+// Colours for logos that simple-icons lacks, or whose brand colour is a poor match.
+const brand = { java: '#ED8B00', aws: '#FF9900', microservices: '#8B5CF6', 'system design': '#0EA5E9', grpc: '#2DA6B0' };
+const luma = hex => [1, 3, 5].reduce((s, i, k) => s + parseInt(hex.slice(i, i + 2), 16) * [0.2126, 0.7152, 0.0722][k], 0);
+function logo(name, x, y, size, color, tile) {
   const key = name.toLowerCase();
   const icon = bySlug[alias[key] ?? key.replace(/[^a-z0-9]/g, '')];
+  if (tile) {
+    const own = brand[key] ?? (icon && `#${icon.hex}`);
+    if (own && !(luma(tile) < 128 && luma(own) < 40)) { // black logos turn white in dark mode
+      // Lighten on dark tiles, or darken on light ones, until the logo stands out but keeps its hue.
+      const to = luma(tile) < 128 ? 255 : 0;
+      let c = own;
+      for (let k = 0.1; k <= 1 && Math.abs(luma(c) - luma(tile)) < 70; k += 0.1)
+        c = '#' + [1, 3, 5].map(i => Math.round(parseInt(own.slice(i, i + 2), 16) * (1 - k) + to * k).toString(16).padStart(2, '0')).join('');
+      color = c;
+    }
+  }
   const g = `<g transform="translate(${x} ${y}) scale(${size / 24})">`;
   if (icon) return `${g}<path d="${icon.path}" fill="${color}"/></g>`;
   return `${g}<path d="${lineIcons[name] ?? 'M8 6l-6 6 6 6M16 6l6 6-6 6'}" fill="none" stroke="${color}" stroke-width="2"/></g>`;
@@ -155,7 +169,7 @@ const cards = (t, mode) => ({
     const list = cfg.stack;
     return card(t, 1280, 24 + Math.ceil(list.length / 8) * 138, 11, ({ text, sq }) => list.map((name, i) => {
       const x = 30 + (i % 8) * 154, y = 24 + Math.floor(i / 8) * 138;
-      return `<g class="flip" style="animation-delay:${sec(i * 0.14)}"><rect x="${x}" y="${y}" width="142" height="114" rx="12" fill="${t.levels[0]}"/>${logo(name, x + 47, y + 16, 48, t.text)}${text(x + 71, y + 96, fit(name, 14), { size: 15, anchor: 'middle' })}</g>`;
+      return `<g class="flip" style="animation-delay:${sec(i * 0.14)}"><rect x="${x}" y="${y}" width="142" height="114" rx="12" fill="${t.levels[0]}"/>${logo(name, x + 47, y + 16, 48, t.text, t.levels[0])}${text(x + 71, y + 96, fit(name, 14), { size: 15, anchor: 'middle' })}</g>`;
     }).join(''));
   },
 
