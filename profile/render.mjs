@@ -124,6 +124,11 @@ let current = [];
 while (end >= 0 && data.days[end].count) current.unshift(data.days[end--]);
 const range = r => r.length ? `${day(r[0].date)} to ${day(r.at(-1).date)}` : 'no active days';
 
+// ---------- leetcode ----------
+const lcSample = !data.leetcode;
+const lc = data.leetcode ?? { solved: { All: 150, Easy: 80, Medium: 60, Hard: 10 }, streak: 9, activeDays: 120,
+  days: sampleData().days.map(d => ({ date: d.date, count: d.level })) };
+
 // ---------- cards ----------
 const cards = (t, mode) => ({
   header: () => card(t, 1280, 420, 13, ({ text, sq }) => {
@@ -225,6 +230,22 @@ const cards = (t, mode) => ({
     return s;
   }, { label: true }),
 
+  leetcode: () => card(t, 1280, 300, 14, ({ text, sq }) => {
+    let s = logo('LeetCode', 32, 24, 26, t.text, t.card) + text(70, 44, 'LeetCode submissions, last year', { size: 20, weight: 700 });
+    const first = new Date(lc.days[0].date + 'T00:00:00Z').getUTCDay(), max = Math.max(1, ...lc.days.map(d => d.count));
+    lc.days.forEach((d, i) => {
+      const level = d.count ? Math.min(4, Math.ceil(d.count / max * 4)) : 0;
+      s += sq(32 + Math.floor((i + first) / 7) * 17, 82 + ((i + first) % 7) * 17, 14, t.levels[level], 'pop', Math.floor(i / 7) * 0.035);
+    });
+    [['problems solved', lc.solved.All ?? 0], ['active days', lc.activeDays], ['streak', `${lc.streak} days`]].forEach(([label, v], i) => {
+      const y = 82 + i * 64;
+      s += text(968, y, label, { size: 14, fill: t.muted }) + text(968, y + 28, String(v), { size: 26, weight: 700, cls: 'fade', delay: 1 + i * 0.4 });
+    });
+    s += text(32, 250, `Easy ${lc.solved.Easy ?? 0}    Medium ${lc.solved.Medium ?? 0}    Hard ${lc.solved.Hard ?? 0}`, { size: 18, cls: 'fade', delay: 2 });
+    if (lcSample) s += text(1256, 28, 'Sample data', { size: 13, fill: t.muted, anchor: 'end' });
+    return s;
+  }),
+
   'projects-title': () => card(t, 1280, 90, 10, ({ text, sq }) =>
     [1, 2, 3, 4].map((l, i) => sq(32 + i * 24, 36, 18, t.levels[l], 'pop', i * 0.2)).join('') + text(140, 53, 'Projects', { size: 26, weight: 700 })),
 
@@ -257,7 +278,13 @@ const cards = (t, mode) => ({
 await mkdir(new URL('cards/', dir), { recursive: true });
 for (const mode of ['light', 'dark']) {
   for (const [name, make] of Object.entries(cards(cfg.colors[mode], mode))) {
-    await writeFile(new URL(`cards/${name}-${mode}.svg`, dir), await make());
+    const file = new URL(`cards/${name}-${mode}.svg`, dir);
+    // If LeetCode is unreachable, keep the last real card rather than replacing it with sample numbers.
+    if (name === 'leetcode' && lcSample) {
+      const old = await readFile(file, 'utf8').catch(() => '');
+      if (old && !old.includes('>Sample data<')) continue;
+    }
+    await writeFile(file, await make());
   }
 }
 
@@ -274,6 +301,7 @@ const readme = [
   pic('stack', `Stack: ${cfg.stack.join(', ')}`, '100%'),
   `${pic('stats', `${data.commits} commits, ${data.prs} pull requests, ${data.issues} issues, ${data.stars} stars, ${data.repos} repos${note}`, '49%')}\n${pic('languages', `Languages by size: ${Object.keys(data.languages).join(', ')}${note}`, '49%')}`,
   pic('streak', `${data.total} contributions, current streak ${current.length} days, longest ${longest.length} days${note}`, '100%'),
+  link(`https://leetcode.com/u/${cfg.leetcode}/`, pic('leetcode', `LeetCode profile of ${cfg.leetcode}: submission graph and problems solved`, '100%')),
   pic('projects-title', 'Projects', '100%'),
   ...rows,
   Object.entries(cfg.links).map(([name, url]) => link(url, pic(`link-${name.toLowerCase()}`, name, '23%'))).join('\n'),
