@@ -78,7 +78,7 @@ const lineIcons = {
   LinkedIn: 'M3 3h18v18H3zM7 10v7M7 7v.5M11 17v-7M11 13c0-4 6-4 6 0v4',
 };
 // Colours for logos that simple-icons lacks, or whose brand colour is a poor match.
-const brand = { java: '#ED8B00', aws: '#FF9900', microservices: '#8B5CF6', 'system design': '#0EA5E9', grpc: '#2DA6B0' };
+const brand = { java: '#ED8B00', aws: '#FF9900', microservices: '#8B5CF6', 'system design': '#0EA5E9', grpc: '#2DA6B0', linkedin: '#0A66C2' };
 const luma = hex => [1, 3, 5].reduce((s, i, k) => s + parseInt(hex.slice(i, i + 2), 16) * [0.2126, 0.7152, 0.0722][k], 0);
 function logo(name, x, y, size, color, tile) {
   const key = name.toLowerCase();
@@ -264,7 +264,7 @@ const cards = (t, mode) => ({
   })])),
 
   ...Object.fromEntries(Object.keys(cfg.links).map((name, i) => [`link-${name.toLowerCase()}`, () => card(t, 300, 90, 10, ({ text, sq }) =>
-    `<g class="pop" style="animation-delay:${sec(i * 0.2)}">${logo(name, 58, 29, 32, t.text)}</g>` + text(108, 53, name, { size: 22, weight: 700, cls: 'fade', delay: 0.3 + i * 0.2 }))])),
+    `<g class="pop" style="animation-delay:${sec(i * 0.2)}">${logo(name, 58, 29, 32, t.text, t.card)}</g>` + text(108, 53, name, { size: 22, weight: 700, cls: 'fade', delay: 0.3 + i * 0.2 }))])),
 
   footer: () => card(t, 1280, 180, 12, ({ text, sq }) => {
     let s = text(32, 50, '$ git push origin main', { size: 20, weight: 700 });
