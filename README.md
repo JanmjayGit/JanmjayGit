@@ -8,11 +8,11 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Java, Spring Boot, React, JavaScript, C++, MySQL, PostgreSQL, MongoDB, Redis, Hibernate, JWT, Maven, Tailwind CSS, Vite, Git, Supabase, TypeScript, Next.js, Python, FastAPI, Docker, AWS, Microservices, GraphQL APIs, gRPC, System Design, Apache Kafka"></picture>
 </p>
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="420 commits, 18 pull requests, 7 issues, 12 stars, 24 repos (sample data)"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by size: Java, JavaScript, CSS, HTML, C++ (sample data)"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="133 commits, 0 pull requests, 0 issues, 0 stars, 27 repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages by size: JavaScript, Solidity, CSS, HTML, Java, Dockerfile, Python, Shell"></picture>
 </p>
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="950 contributions, current streak 0 days, longest 13 days (sample data)"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="145 contributions, current streak 1 days, longest 10 days"></picture>
 </p>
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-title-dark.svg"><img src="profile/cards/projects-title-light.svg" width="100%" alt="Projects"></picture>
