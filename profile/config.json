@@ -1,0 +1,139 @@
+{
+  "username": "JanmjayGit",
+  "name": "JANMJAY",
+  "role": "Spring Boot · React.js · Microservices · System Design",
+  "location": "Software Engineer",
+  "photo": {
+    "file": "photo.png",
+    "crop": {
+      "left": 415,
+      "top": 0,
+      "size": 860
+    }
+  },
+  "about": [
+    {
+      "message": "building: MediCare, a patient management system",
+      "date": "today"
+    },
+    {
+      "message": "learning: DevOps, cloud services and AI",
+      "date": "this week"
+    },
+    {
+      "message": "graduated: Chandigarh University",
+      "date": "2026"
+    }
+  ],
+  "stack": [
+    "Java",
+    "Spring Boot",
+    "React",
+    "JavaScript",
+    "C++",
+    "MySQL",
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "Hibernate",
+    "JWT",
+    "Maven",
+    "Tailwind CSS",
+    "Vite",
+    "Git",
+    "Supabase",
+    "TypeScript",
+    "Next.js",
+    "Python",
+    "FastAPI",
+    "Docker",
+    "AWS",
+    "Microservices",
+    "GraphQL APIs",
+    "gRPC",
+    "System Design",
+    "Apache Kafka"
+  ],
+  "projects": [
+    {
+      "name": "MediCare",
+      "link": "https://github.com/JanmjayGit",
+      "description": "A patient management system built using microservices.",
+      "language": "Java",
+      "tags": [
+        "Spring Boot",
+        "TypeScript",
+        "React.js",
+        "Docker",
+        "Microservices",
+        "REST APIs",
+        "gRPC",
+        "Apache Kafka",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "name": "Smart Tourism Guide App",
+      "link": "https://github.com/JanmjayGit",
+      "description": "A full-stack tourism platform with location-aware travel insights and recommendations.",
+      "language": "Java",
+      "tags": [
+        "Spring Boot",
+        "React.js",
+        "MySQL"
+      ]
+    }
+  ],
+  "links": {
+    "Instagram": "https://instagram.com/hey_janmjay",
+    "GitHub": "https://github.com/JanmjayGit",
+    "LinkedIn": "https://www.linkedin.com/in/janmjay-prajapati-b7b96524a/",
+    "Email": "mailto:janmjayprajapati.dev@gmail.com"
+  },
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "levels": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ],
+      "face": [
+        "#4E0508",
+        "#7C080C",
+        "#9A0B10",
+        "#E1141A",
+        "#EA5550",
+        "#F08A80",
+        "#F7C6BF"
+      ]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "levels": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ],
+      "face": [
+        "#4A0B0F",
+        "#6E0F15",
+        "#9A1218",
+        "#C4131A",
+        "#E1141A",
+        "#FF5A5E",
+        "#FFC4C0"
+      ]
+    }
+  }
+}
